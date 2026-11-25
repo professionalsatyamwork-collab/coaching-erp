@@ -1,3 +1,5 @@
+# coaching-erp
+
 # Webotapp Coaching Institute Management ERP
 ## Enterprise Multi-Branch Coaching, Academy & Learning Management System
 ### Built with Laravel 11, PHP 8.4+, MySQL 8, Tailwind CSS, Alpine.js & Chart.js
