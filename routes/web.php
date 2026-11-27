@@ -5,13 +5,16 @@ use App\Http\Controllers\{
     AuthController, DashboardController, ParentRequestController, EnquiryController, AdmissionController,
     StudentController, CourseController, BatchController, AttendanceController,
     FeeController, ExamController, LmsController, CertificateController,
-    ExpenseController, ReportController, SettingsController, InstituteSignupController, BillingController, TenantExportController, PasswordResetController
+    ExpenseController, ReportController, SettingsController, InstituteSignupController, BillingController, TenantExportController, PasswordResetController, SuperAdminSetupController
 };
 use App\Http\Controllers\ParentPortalController;
+use App\Http\Controllers\LoginActivityController;
 
 // Public Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::get('/setup/super-admin', [SuperAdminSetupController::class, 'create'])->name('super-admin-setup');
+Route::post('/setup/super-admin', [SuperAdminSetupController::class, 'store'])->middleware('throttle:3,1')->name('super-admin-setup.store');
 Route::get('/quick-login/{type}', [AuthController::class, 'quickLogin'])->name('quick-login');
 Route::get('/register-institute', [InstituteSignupController::class, 'create'])->name('institute-signup');
 Route::post('/register-institute', [InstituteSignupController::class, 'store'])->middleware('throttle:5,1')->name('institute-signup.store');
@@ -29,6 +32,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 Route::middleware(['auth', 'portal.student', 'subscription.readonly', 'role.access'])->group(function () {
+    Route::get('/settings/login-activity', [LoginActivityController::class, 'index'])->name('settings.login-activity');
     Route::get('/billing', [BillingController::class, 'show'])->name('billing.index');
     Route::post('/billing/subscribe', [BillingController::class, 'subscribe'])->name('billing.subscribe');
     Route::post('/billing/cancel', [BillingController::class, 'cancel'])->name('billing.cancel');

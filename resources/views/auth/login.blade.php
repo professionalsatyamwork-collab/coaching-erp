@@ -70,9 +70,7 @@
                         <input type="checkbox" name="remember" class="w-3.5 h-3.5 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
                         <span class="text-xs text-slate-600">Remember session</span>
                     </label>
-                    @if(config('mail.default') !== 'log')
-                        <a href="{{ route('password.request') }}" class="text-[11px] font-medium text-indigo-600 hover:underline">Forgot password?</a>
-                    @endif
+                    <a href="{{ route('password.request') }}" class="text-[11px] font-medium text-indigo-600 hover:underline">Forgot password?</a>
                 </div>
 
                 <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/30 transition duration-150">

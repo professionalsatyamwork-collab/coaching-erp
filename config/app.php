@@ -14,6 +14,7 @@ return [
     */
 
     'name' => env('APP_NAME', 'DSE Education ERP'),
+    'super_admin_setup_key' => env('SUPER_ADMIN_SETUP_KEY'),
 
     /*
     |--------------------------------------------------------------------------

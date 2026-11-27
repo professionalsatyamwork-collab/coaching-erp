@@ -4,8 +4,9 @@
 <main class="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
     <a href="{{ route('login') }}" class="text-sm text-indigo-700">← Back to sign in</a>
     <h1 class="mt-5 text-2xl font-bold">Forgot your password?</h1>
-    <p class="mt-2 text-sm text-slate-600">Enter your account email and we’ll send a reset link.</p>
+    <p class="mt-2 text-sm text-slate-600">Enter your account email and we’ll send a reset link if email delivery is enabled.</p>
     @if(session('status'))<div class="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{{ session('status') }}</div>@endif
+    @if(session('mail_setup_required'))<div class="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Password recovery email is not configured yet. Please contact your institute administrator for help.</div>@endif
     @if($errors->any())<div class="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{{ $errors->first() }}</div>@endif
     <form method="POST" action="{{ route('password.email') }}" class="mt-6 space-y-4">
         @csrf

@@ -18,6 +18,9 @@ class PasswordResetController extends Controller
     public function sendLink(Request $request)
     {
         $request->validate(['email' => ['required', 'email']]);
+        if (config('mail.default') === 'log' || config('mail.default') === 'array') {
+            return back()->with('mail_setup_required', true);
+        }
         Password::sendResetLink($request->only('email'));
         return back()->with('status', 'If an account with that email exists, a password reset link has been sent.');
     }

@@ -82,6 +82,7 @@ class InstituteSignupController extends Controller
             foreach ([
                 ['Institute Admin', 'institute_admin'],
                 ['Teacher', 'teacher'],
+                ['Accountant', 'accountant'],
                 ['Student', 'student'],
                 ['Parent', 'parent'],
             ] as [$roleName, $slug]) {

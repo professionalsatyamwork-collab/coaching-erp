@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Models\{User, Student, Role};
 
@@ -62,14 +63,16 @@ class AuthController extends Controller
         }
 
         // 4. Verify password if user resolved
-        if ($user && Hash::check($password, $user->password)) {
+        if ($user && $user->status === 'active' && Hash::check($password, $user->password)) {
+            $this->recordLogin($request, $user);
             Auth::login($user, $remember);
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard'))->with('success', 'Welcome back, ' . $user->name);
         }
 
         // 5. Standard fallback attempt
-        if (filter_var($input, FILTER_VALIDATE_EMAIL) && Auth::attempt(['email' => $input, 'password' => $password], $remember)) {
+        if (filter_var($input, FILTER_VALIDATE_EMAIL) && Auth::attempt(['email' => strtolower($input), 'password' => $password, 'status' => 'active'], $remember)) {
+            $this->recordLogin($request, Auth::user());
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard'))->with('success', 'Welcome back, ' . Auth::user()->name);
         }
@@ -77,6 +80,21 @@ class AuthController extends Controller
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
+    }
+
+    private function recordLogin(Request $request, User $user): void
+    {
+        DB::table('user_login_events')->insert([
+            'user_id' => $user->id,
+            'institute_id' => $user->institute_id,
+            'user_name' => $user->name,
+            'user_email' => $user->email,
+            'user_type' => $user->user_type,
+            'ip_address' => $request->ip(),
+            'user_agent' => Str::limit((string) $request->userAgent(), 1000, ''),
+            'logged_in_at' => now(),
+        ]);
+        $user->forceFill(['last_login_at' => now()])->save();
     }
 
     public function quickLogin(Request $request, $type)
