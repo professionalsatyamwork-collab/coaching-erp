@@ -38,7 +38,9 @@ class AppServiceProvider extends ServiceProvider
                         return Company::first();
                     });
 
-                    $instituteName = $settings['institute_name'] ?? $institute?->name ?? 'Webotapp Academy';
+                    $instituteName = $tenant
+                        ? ($settings['institute_name'] ?? $tenant->name ?? 'DSE Education ERP')
+                        : 'DSE Education ERP';
 
                     $view->with([
                         'systemSettings' => $settings,
@@ -52,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
                     'systemSettings' => [],
                     'appInstitute' => null,
                     'appCompany' => null,
-                    'appInstituteName' => 'Webotapp Academy',
+                    'appInstituteName' => 'DSE Education ERP',
                 ]);
             }
         });

@@ -73,7 +73,7 @@
                             Institute Official Display Name <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" name="institute_name" required 
-                               value="{{ $settings['institute_name'] ?? $institute->name ?? 'Webotapp Academy' }}" 
+                               value="{{ $settings['institute_name'] ?? $institute->name ?? 'DSE Education ERP' }}"
                                class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-bold text-slate-900 focus:bg-white focus:ring-1 focus:ring-brand-500 focus:outline-none">
                         <p class="text-[10px] text-slate-400 mt-1">Displayed on the top header, sidebar brand, student portals, and invoices.</p>
                     </div>
@@ -206,7 +206,7 @@
                             <i class="fa-solid fa-graduation-cap"></i>
                         </div>
                         <div class="min-w-0">
-                            <div class="font-bold text-xs truncate">{{ $appInstituteName ?? 'Webotapp Academy' }}</div>
+                            <div class="font-bold text-xs truncate">{{ $appInstituteName ?? 'DSE Education ERP' }}</div>
                             <div class="text-[9px] text-slate-400 truncate">{{ $settings['institute_tagline'] ?? $institute->tagline ?? 'Coaching Institute Platform' }}</div>
                         </div>
                     </div>
@@ -216,7 +216,7 @@
                 <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 mb-3">
                     <div class="text-[9px] uppercase tracking-wider text-slate-400 mb-1.5 font-bold">Official Receipt Header</div>
                     <div class="border-b border-slate-200 pb-2">
-                        <div class="font-black text-xs text-slate-900 uppercase tracking-tight">{{ $appInstituteName ?? 'Webotapp Academy' }}</div>
+                        <div class="font-black text-xs text-slate-900 uppercase tracking-tight">{{ $appInstituteName ?? 'DSE Education ERP' }}</div>
                         <div class="text-[10px] text-slate-500 font-medium">{{ $settings['institute_tagline'] ?? $institute->tagline ?? 'Premier Coaching & Learning Centre' }}</div>
                         <div class="text-[9px] text-slate-400 mt-1 font-mono">
                             {{ $settings['institute_phone'] ?? $institute->phone ?? '+91 80 4123 4567' }} &bull; {{ $settings['institute_email'] ?? $institute->email ?? 'info@webotappacademy.com' }}

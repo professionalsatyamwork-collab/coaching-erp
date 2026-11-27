@@ -161,7 +161,7 @@ class BillingController extends Controller
                     'name' => $plan->name.' (monthly)',
                     'amount' => $amountPaise,
                     'currency' => 'INR',
-                    'description' => 'Webotapp '.$plan->name.' subscription',
+                    'description' => 'DSE Education ERP '.$plan->name.' subscription',
                 ],
                 'notes' => ['plan_slug' => $plan->slug],
             ]);

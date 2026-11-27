@@ -17,7 +17,7 @@ services:
       - key: APP_KEY_B64
         generateValue: true
       - key: APP_NAME
-        value: Webotapp Coaching ERP Preview
+        value: DSE Education ERP
       - key: APP_TIMEZONE
         value: Asia/Kolkata
       - key: APP_URL

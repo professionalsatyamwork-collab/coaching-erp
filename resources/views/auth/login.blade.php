@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In — {{ $appInstituteName ?? 'Webotapp Coaching Institute ERP' }}</title>
+    <title>Sign In — {{ $appInstituteName ?? 'DSE Education ERP' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -18,7 +18,7 @@
             <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center shadow-md border border-white/20">
                 <i class="fa-solid fa-graduation-cap text-2xl text-indigo-300"></i>
             </div>
-            <h1 class="text-xl font-bold tracking-tight">{{ $appInstituteName ?? 'Webotapp Academy ERP' }}</h1>
+            <h1 class="text-xl font-bold tracking-tight">{{ $appInstituteName ?? 'DSE Education ERP' }}</h1>
             <p class="text-xs text-indigo-200 mt-0.5">{{ $systemSettings['institute_tagline'] ?? 'Coaching Institute & Learning Management System' }}</p>
         </div>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Dashboard' }} — {{ $appInstituteName ?? 'Webotapp Coaching ERP' }}</title>
+    <title>{{ $title ?? 'Dashboard' }} — {{ $appInstituteName ?? 'DSE Education ERP' }}</title>
     <!-- Tailwind CSS CDN for instant styling resilience and fast preview -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
@@ -62,7 +62,7 @@
                     </div>
                     <div class="min-w-0">
                         <div class="font-bold text-white text-sm tracking-wide truncate">
-                            {{ $appInstituteName ?? 'Webotapp Academy' }}
+                            {{ $appInstituteName ?? 'DSE Education ERP' }}
                         </div>
                         <div class="text-[10px] text-slate-400 truncate">{{ $systemSettings['institute_tagline'] ?? $appInstitute?->tagline ?? 'Coaching Institute Platform' }}</div>
                     </div>
@@ -457,7 +457,7 @@
                     <!-- Institute Brand Pill -->
                     <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-700">
                         <i class="fa-solid fa-building-columns text-brand-600"></i>
-                        <span class="font-bold text-slate-900 truncate max-w-[180px]">{{ $appInstituteName ?? 'Webotapp Academy' }}</span>
+                        <span class="font-bold text-slate-900 truncate max-w-[180px]">{{ $appInstituteName ?? 'DSE Education ERP' }}</span>
                     </div>
 
                     <!-- Academic Session Badge -->
@@ -578,7 +578,7 @@
 
             <!-- FOOTER -->
             <footer class="bg-white border-t border-slate-200 px-4 py-2 text-center text-[11px] text-slate-400">
-                {{ $appInstituteName ?? 'Webotapp Academy' }} ERP &copy; {{ date('Y') }} &bull; Enterprise Coaching & Academy Management System
+                DSE Education ERP &copy; {{ date('Y') }} &bull; Coaching institute management system
             </footer>
         </div>
     </div>

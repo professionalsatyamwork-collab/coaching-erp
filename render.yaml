@@ -21,7 +21,7 @@ services:
       - key: APP_KEY
         generateValue: true
       - key: APP_NAME
-        value: Webotapp Coaching ERP
+        value: DSE Education ERP
       - key: APP_TIMEZONE
         value: Asia/Kolkata
       - key: APP_URL
