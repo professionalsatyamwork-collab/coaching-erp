@@ -37,9 +37,7 @@
 
         <!-- Institute Header -->
         <div class="space-y-2 mb-8">
-            <div class="w-16 h-16 mx-auto rounded-full bg-indigo-900 text-amber-400 flex items-center justify-center text-3xl shadow-lg border-2 border-amber-400">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
+            <img src="{{ asset('images/dse-education-erp-logo.jpeg') }}" alt="DSE Education ERP logo" class="w-20 h-20 mx-auto rounded-xl border border-amber-500/40 bg-white object-contain shadow-lg">
             <h1 class="text-3xl font-black tracking-wider uppercase text-indigo-950 font-sans">
                 {{ $appInstituteName ?? 'DSE Education ERP' }}
             </h1>

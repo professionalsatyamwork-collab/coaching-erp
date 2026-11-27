@@ -23,9 +23,7 @@
         <!-- Top Header / Letterhead -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b-2 border-slate-900 gap-4">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl font-bold shadow-md">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+                <img src="{{ asset('images/dse-education-erp-logo.jpeg') }}" alt="DSE Education ERP logo" class="w-16 h-16 rounded-xl border border-slate-200 bg-white object-contain">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 uppercase tracking-tight">{{ $appInstituteName ?? 'DSE Education ERP' }}</h1>
                     <div class="text-[11px] text-slate-500 font-medium">{{ $systemSettings['institute_tagline'] ?? $appInstitute?->tagline ?? 'Premier Institute for Tech, Management & Competitive Coaching' }}</div>

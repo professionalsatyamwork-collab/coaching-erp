@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificate Verification — DSE Education ERP</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/dse-education-erp-logo.jpeg') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -13,9 +14,7 @@
         
         <!-- Header -->
         <div class="bg-slate-900 p-6 text-center text-white relative">
-            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-indigo-600 flex items-center justify-center text-xl shadow-md">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
+            <img src="{{ asset('images/dse-education-erp-logo.jpeg') }}" alt="DSE Education ERP logo" class="w-16 h-16 mx-auto mb-2 rounded-xl bg-white object-contain shadow-md">
             <h1 class="text-lg font-bold">{{ $appInstituteName ?? 'DSE Education ERP' }}</h1>
             <p class="text-xs text-slate-400">Official Digital Credential & Certificate Verification Portal</p>
         </div>

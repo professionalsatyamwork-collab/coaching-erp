@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Dashboard' }} — {{ $appInstituteName ?? 'DSE Education ERP' }}</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/dse-education-erp-logo.jpeg') }}">
     <!-- Tailwind CSS CDN for instant styling resilience and fast preview -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
@@ -57,9 +58,7 @@
             <!-- Brand Logo -->
             <div class="flex items-center justify-between px-3.5 py-3 border-b border-slate-800 bg-slate-950/50">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/30 shrink-0">
-                        <i class="fa-solid fa-graduation-cap text-sm"></i>
-                    </div>
+                    <img src="{{ asset('images/dse-education-erp-logo.jpeg') }}" alt="DSE Education ERP logo" class="w-9 h-9 rounded-lg bg-white object-contain shadow-sm shrink-0">
                     <div class="min-w-0">
                         <div class="font-bold text-white text-sm tracking-wide truncate">
                             {{ $appInstituteName ?? 'DSE Education ERP' }}

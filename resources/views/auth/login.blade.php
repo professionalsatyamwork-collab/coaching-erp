@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In — {{ $appInstituteName ?? 'DSE Education ERP' }}</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/dse-education-erp-logo.jpeg') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -15,11 +16,9 @@
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-100">
         <!-- Header -->
         <div class="bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 p-6 text-center text-white relative">
-            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center shadow-md border border-white/20">
-                <i class="fa-solid fa-graduation-cap text-2xl text-indigo-300"></i>
-            </div>
+            <img src="{{ asset('images/dse-education-erp-logo.jpeg') }}" alt="DSE Education ERP logo" class="w-20 h-20 mx-auto mb-2 rounded-xl bg-white object-contain shadow-md">
             <h1 class="text-xl font-bold tracking-tight">{{ $appInstituteName ?? 'DSE Education ERP' }}</h1>
-            <p class="text-xs text-indigo-200 mt-0.5">{{ $systemSettings['institute_tagline'] ?? 'Coaching Institute & Learning Management System' }}</p>
+            <p class="text-xs text-indigo-200 mt-0.5">{{ $systemSettings['institute_tagline'] ?? 'Institute Management System' }}</p>
         </div>
 
         <div class="p-6">
