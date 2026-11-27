@@ -1,0 +1,61 @@
+# Free Render preview only. It is not suitable for real student records.
+# The free web service has ephemeral storage and the free Postgres database
+# expires after 30 days. See https://render.com/docs/free.
+services:
+  - type: web
+    name: webotapp-erp-preview
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY_B64
+        generateValue: true
+      - key: APP_NAME
+        value: Webotapp Coaching ERP Preview
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: APP_URL
+        fromService:
+          type: web
+          name: webotapp-erp-preview
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PORT
+        value: "10000"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: webotapp-erp-preview-db
+          property: connectionString
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: log
+      - key: FILESYSTEM_DISK
+        value: local
+
+databases:
+  - name: webotapp-erp-preview-db
+    databaseName: webotapp_preview
+    user: webotapp_preview
+    plan: free
+    region: singapore
+    ipAllowList: []
