@@ -186,6 +186,6 @@ class InstituteSignupController extends Controller
 
         auth()->login($created['admin']);
         $request->session()->regenerate();
-        return redirect()->route('dashboard')->with('success', 'Institute created. Your 14-day trial is active. Add your first real course fee in Settings.');
+        return redirect()->route('billing.index')->with('success', 'Your institute is ready and the 14-day free trial is active. No payment is due today. Review your plan below, then open the dashboard when you are ready.');
     }
 }

@@ -10,7 +10,7 @@
     <main class="w-full max-w-xl rounded-2xl bg-white p-8 shadow-2xl">
         <a href="{{ route('login') }}" class="text-sm text-indigo-700">← Back to sign in</a>
         <h1 class="mt-5 text-2xl font-bold text-slate-900">Start your coaching institute</h1>
-        <p class="mt-2 text-sm text-slate-600">We’ll set up your workspace, main branch, default roles, first batch and a 14-day trial.</p>
+        <p class="mt-2 text-sm text-slate-600">We’ll set up your workspace, main branch, default roles, first batch and a 14-day free trial. After signup, you’ll see your trial and plan details before heading to the dashboard. No payment is due to start the trial.</p>
         @if($errors->any())
             <div class="mt-5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
                 <ul class="list-disc pl-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
