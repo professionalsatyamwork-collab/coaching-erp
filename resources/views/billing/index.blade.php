@@ -16,6 +16,12 @@
     @if($errors->any())
         <div class="mt-5 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{{ $errors->first() }}</div>
     @endif
+    @unless($razorpayConfigured)
+        <div class="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+            <strong>Razorpay setup is incomplete.</strong>
+            Checkout remains disabled until the Razorpay Key ID, API Secret, and Webhook Secret are added to Render.
+        </div>
+    @endunless
 
     <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="font-semibold text-slate-900">Current access</h2>
@@ -53,7 +59,7 @@
                     <form method="POST" action="{{ route('billing.subscribe') }}" class="mt-5">
                         @csrf
                         <input type="hidden" name="plan_id" value="{{ $plan->id }}">
-                        <button class="w-full rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">Choose {{ $plan->name }}</button>
+                        <button @disabled(!$razorpayConfigured) class="w-full rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{{ $razorpayConfigured ? 'Choose '.$plan->name : 'Razorpay setup required' }}</button>
                     </form>
                 @else
                     <p class="mt-5 text-xs text-slate-500">14-day trial plan</p>
